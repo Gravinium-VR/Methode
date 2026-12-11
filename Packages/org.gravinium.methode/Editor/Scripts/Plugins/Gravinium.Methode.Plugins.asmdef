@@ -1,0 +1,18 @@
+{
+    "name": "Gravinium.Methode.Plugins",
+    "rootNamespace": "",
+    "references": [
+        "GUID:bb0f83f5fe586cc43943dd074078c06a"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
