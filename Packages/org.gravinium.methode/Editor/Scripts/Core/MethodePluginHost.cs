@@ -34,7 +34,7 @@ namespace Gravinium.Methode.Core
                     if (string.IsNullOrWhiteSpace(id)) throw new InvalidOperationException("Plugin ID is empty.");
                     if (registeredIds.Contains(id)) throw new InvalidOperationException($"Duplicate plugin ID '{id}'.");
 
-                    var registration = new MethodeRegistration();
+                    var registration = new MethodeRegistration(environment);
                     plugin.Register(registration);
                     
                     nextRegistrations.Add(registration);

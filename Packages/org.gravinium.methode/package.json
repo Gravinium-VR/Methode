@@ -2,7 +2,7 @@
   "name": "org.gravinium.methode",
   "displayName": "Methode",
   "description": "Editor plugin system built around Unity 6.0.",
-  "version": "1.0.0-alpha.1",
+  "version": "1.0.0-alpha.2",
   "unity": "6000.0",
   "author": {
     "name": "Nighthawk",

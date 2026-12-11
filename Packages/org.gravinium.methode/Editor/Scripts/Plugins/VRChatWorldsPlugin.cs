@@ -2,7 +2,7 @@
 using Gravinium.Methode.API;
 using Gravinium.Methode.Hierarchy.API;
 
-namespace Gravinium.Methode.Plugins
+namespace Gravinium.Methode.Plugins.VRChatWorlds
 {
     internal sealed class VRChatWorldsPlugin : IMethodePlugin
     {
@@ -12,17 +12,58 @@ namespace Gravinium.Methode.Plugins
         public string Description => "Built-in Methode support for the VRChat Worlds SDK";
 
         private const string Icons = "Packages/org.gravinium.methode/Editor/Icons/Components/VRChat/";
+
         private Type _vrcSceneDescriptor;
-        
+        private Type _vrcPhysBone;
+        private Type _vrcPhysBoneCollider;
+
         public bool IsAvailable(MethodeEnvironment environment)
         {
             _vrcSceneDescriptor = environment.FindComponent("VRC.SDK3.Components.VRCSceneDescriptor");
+            _vrcPhysBone = environment.FindComponent("VRC.SDK3.Dynamics.PhysBone.Components.VRCPhysBone");
+            _vrcPhysBoneCollider = environment.FindComponent("VRC.SDK3.Dynamics.PhysBone.Components.VRCPhysBoneCollider");
+
             return _vrcSceneDescriptor != null;
         }
 
         public void Register(MethodeRegistration registration)
         {
-            registration.Add(new HierarchyIcon(_vrcSceneDescriptor,Icons + "VRC Scene Descriptor.png"));
+            registration.AddHierarchyIconIfAvailable(_vrcSceneDescriptor,Icons + "VRC Scene Descriptor.png");
+            registration.AddHierarchyIconIfAvailable(_vrcPhysBone, Icons + "VRC PhysBone.png");
+            
+            RegisterPhysBoneCollider(registration);
+        }
+
+        private void RegisterPhysBoneCollider(MethodeRegistration registration)
+        {
+            registration.AddHierarchyIconIfAvailable(
+                _vrcPhysBoneCollider,
+                Icons + "VRC PhysBone Collider (Capsule).png", 
+                priority: 0);
+
+            var isSphere = ComponentMembers.EnumEquals(
+                _vrcPhysBoneCollider,
+                "shapeType",
+                "Sphere");
+            
+            if (isSphere != null)
+                registration.AddHierarchyIconIfAvailable(
+                    _vrcPhysBoneCollider,
+                    Icons + "VRC PhysBone Collider (Sphere).png",
+                    priority: 10,
+                    when: isSphere);
+
+            var isPlane = ComponentMembers.EnumEquals(
+                _vrcPhysBoneCollider,
+                "shapeType",
+                "Plane");
+            
+            if (isPlane != null)
+                registration.AddHierarchyIconIfAvailable(
+                    _vrcPhysBoneCollider,
+                    Icons + "VRC PhysBone Collider (Plane).png",
+                    priority: 10,
+                    when: isPlane);
         }
     }
 }

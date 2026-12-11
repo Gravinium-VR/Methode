@@ -36,4 +36,19 @@ namespace Gravinium.Methode.Hierarchy.API
             return new HierarchyIcon(typeof(T), texturePath, priority, condition);
         }
     }
+    
+    public static class HierarchyRegistrationExtensions
+    {
+        public static void AddHierarchyIconIfAvailable(
+            this MethodeRegistration registration,
+            Type componentType,
+            string texturePath,
+            int priority = 0,
+            Func<Component, bool> when = null)
+        {
+            if (componentType == null) return;
+
+            registration.Add(new HierarchyIcon(componentType, texturePath, priority, when));
+        }
+    }
 }
