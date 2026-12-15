@@ -20,6 +20,10 @@ namespace Gravinium.Methode.Plugins.VRChatWorlds
 
         private Type _vrcAimConstraint;
         private Type _vrcLookAtConstraint;
+        private Type _vrcParentConstraint;
+        private Type _vrcPositionConstraint;
+        private Type _vrcRotationConstraint;
+        private Type _vrcScaleConstraint;
 
         public bool IsAvailable(MethodeEnvironment environment)
         {
@@ -30,19 +34,21 @@ namespace Gravinium.Methode.Plugins.VRChatWorlds
 
             _vrcAimConstraint = environment.FindComponent("VRC.SDK3.Dynamics.Constraint.Components.VRCAimConstraint");
             _vrcLookAtConstraint = environment.FindComponent("VRC.SDK3.Dynamics.Constraint.Components.VRCLookAtConstraint");
+            _vrcParentConstraint = environment.FindComponent("VRC.SDK3.Dynamics.Constraint.Components.VRCParentConstraint");
+            _vrcPositionConstraint = environment.FindComponent("VRC.SDK3.Dynamics.Constraint.Components.VRCPositionConstraint");
+            _vrcRotationConstraint = environment.FindComponent("VRC.SDK3.Dynamics.Constraint.Components.VRCRotationConstraint");
+            _vrcScaleConstraint = environment.FindComponent("VRC.SDK3.Dynamics.Constraint.Components.VRCScaleConstraint");
 
             return _vrcSceneDescriptor != null;
         }
 
         public void Register(MethodeRegistration registration)
         {
-            registration.AddHierarchyIconIfAvailable(_vrcSceneDescriptor,Icons + "VRC Scene Descriptor.png");
+            registration.AddHierarchyIconIfAvailable(_vrcSceneDescriptor, Icons + "VRC Scene Descriptor.png");
             
             registration.AddHierarchyIconIfAvailable(_vrcPhysBone, Icons + "VRC PhysBone.png");
             RegisterPhysBoneCollider(registration);
-            
-            registration.AddHierarchyIconIfAvailable(_vrcAimConstraint, Icons + "VRC Aim Constraint.png");
-            registration.AddHierarchyIconIfAvailable(_vrcLookAtConstraint, Icons + "VRC Look At Constraint.png");
+            RegisterVrcConstraints(registration);
         }
 
         private void RegisterPhysBoneCollider(MethodeRegistration registration)
@@ -75,6 +81,16 @@ namespace Gravinium.Methode.Plugins.VRChatWorlds
                     Icons + "VRC PhysBone Collider (Plane).png",
                     priority: 10,
                     when: isPlane);
+        }
+
+        private void RegisterVrcConstraints(MethodeRegistration registration)
+        {
+            registration.AddHierarchyIconIfAvailable(_vrcAimConstraint, Icons + "VRC Aim Constraint.png");
+            registration.AddHierarchyIconIfAvailable(_vrcLookAtConstraint, Icons + "VRC Look At Constraint.png");
+            registration.AddHierarchyIconIfAvailable(_vrcParentConstraint, Icons + "VRC Parent Constraint.png");
+            registration.AddHierarchyIconIfAvailable(_vrcPositionConstraint, Icons + "VRC Position Constraint.png");
+            registration.AddHierarchyIconIfAvailable(_vrcRotationConstraint, Icons + "VRC Rotation Constraint.png");
+            registration.AddHierarchyIconIfAvailable(_vrcScaleConstraint, Icons + "VRC Scale Constraint.png");
         }
     }
 }
